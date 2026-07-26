@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aşkım, sana bir şey söylemek istiyorum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Karla:ital,wght@0,300;0,400;1,400&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14121c;
+    --plum:#241a2e;
+    --paper:#f2ecee;
+    --paper-shade:#ddd0d5;
+    --rose:#b4707f;
+    --rose-soft:#d9a9b3;
+    --text:#3a3040;
+    --muted:#7b6c78;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 90% at 50% -10%, #3a2a45 0%, var(--plum) 42%, var(--ink) 100%);
+    min-height:100vh;
+    font-family:"Karla",system-ui,sans-serif;
+    color:var(--text);
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(20px,5vw,64px) clamp(14px,4vw,40px);
+    overflow-x:hidden;
+  }
+  .letter{
+    position:relative;width:100%;max-width:680px;
+    background:linear-gradient(180deg,var(--paper) 0%, #ece4e6 100%);
+    padding:clamp(28px,6vw,60px) clamp(22px,6vw,58px) clamp(32px,6vw,52px);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.75), 0 2px 0 rgba(255,255,255,.25) inset;
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .eyebrow{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose);margin:0 0 18px}
+  h1{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6.4vw,3rem);line-height:1.05;margin:0 0 .25em;color:#241a2e}
+  .greeting{font-family:"Caveat",cursive;font-size:clamp(1.5rem,4.5vw,2rem);color:var(--rose);margin:0 0 22px}
+  p.body{font-size:clamp(1rem,2.6vw,1.08rem);line-height:1.78;margin:0 0 1.1em;max-width:52ch}
+  p.body em{color:#241a2e;font-style:italic}
+  h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:clamp(1.25rem,4vw,1.6rem);color:#241a2e;margin:0 0 .6em}
+  .kalp{border-left:2px solid var(--rose-soft);padding-left:1.1em;color:#241a2e;font-size:clamp(1.03rem,2.9vw,1.18rem);line-height:1.7;margin:1.5em 0}
+
+  /* Schritte */
+  .step{display:none}
+  .step.active{display:block;animation:fade .7s ease both}
+
+  /* Faltlinie als Trenner zwischen den Schritten */
+  .fold{height:1px;margin:clamp(24px,5vw,34px) 0;background:linear-gradient(90deg,transparent,var(--paper-shade) 12%,#c9b9bf 50%,var(--paper-shade) 88%,transparent)}
+
+  .btn{
+    font-family:inherit;font-size:.95rem;letter-spacing:.02em;
+    color:var(--paper);background:#241a2e;border:0;
+    padding:15px 28px;cursor:pointer;
+    transition:background .25s ease, transform .2s ease;
+  }
+  .btn:hover{background:var(--rose)}
+  .btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:#241a2e;border:1px solid var(--paper-shade)}
+  .btn.ghost:hover{border-color:var(--rose);color:var(--rose);background:transparent}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,4vw,30px)}
+
+  /* Versprechen zum Aufklappen */
+  .promise{
+    width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--paper-shade);
+    padding:16px 0;cursor:pointer;font-family:inherit;font-size:1.02rem;color:#241a2e;
+    display:flex;align-items:center;gap:14px;transition:color .2s ease;
+  }
+  .promise:hover{color:var(--rose)}
+  .promise:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+  .promise .mark{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--rose);min-width:1.2em}
+  .promise-text{
+    max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .5s ease;opacity:0;
+    font-size:.99rem;line-height:1.7;color:var(--text);padding-left:calc(1.2em + 14px);
+  }
+  .promise-text.open{max-height:220px;opacity:1;padding-top:2px;padding-bottom:16px}
+
+  .sign{margin-top:clamp(24px,5vw,34px);padding-top:20px;border-top:1px solid var(--paper-shade)}
+  .sign span{display:block;font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+  .sign strong{display:block;font-family:"Caveat",cursive;font-weight:600;font-size:clamp(1.7rem,5vw,2.2rem);color:#241a2e;margin-top:.1em}
+
+  .final{font-family:"Caveat",cursive;font-size:clamp(1.4rem,4.4vw,1.9rem);color:var(--rose);line-height:1.45;margin:0}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+
+  /* Herzen */
+  .heart{position:fixed;font-size:20px;color:var(--rose-soft);pointer-events:none;animation:up 2.6s linear forwards;z-index:5}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes up{to{transform:translateY(-70vh) rotate(25deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;transition:none!important}
+    .heart{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="letter">
+
+  <!-- 1 -->
+  <section class="step active" id="s1">
+    <p class="eyebrow">Sana bir mektup</p>
+    <h1>Aşkım, sana söylemek istediğim bir şey var.</h1>
+    <p class="greeting">Aşkım Sami,</p>
+    <p class="body">Bu sayfayı senin için yaptım. Acele etme, istediğin kadar zaman al. Hazır olduğunda aşağıdaki düğmeye dokun.</p>
+    <div class="row"><button class="btn" data-next="s2">Hazırım, başla</button></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="s2">
+    <p class="eyebrow">Bir</p>
+    <h2>Ne yaptığımı biliyorum.</h2>
+    <p class="body">Sesimi yükselttim, sana o şekilde çıkıştım ve seni öyle sorgulamaya hakkım yoktu. Kızgınlığımı sana yansıttım. Sen bunu hak etmiyordun.</p>
+    <p class="body">Bahane aramıyorum, kendimi haklı çıkarmaya da çalışmıyorum. <em>Hatalıydım.</em></p>
+    <div class="fold"></div>
+    <div class="row"><button class="btn" data-next="s3">Devam et</button></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="s3">
+    <p class="eyebrow">İki</p>
+    <h2>Seni incittiğim için gerçekten çok üzgünüm.</h2>
+    <p class="kalp">Bütün kalbimle özür dilerim. O anda sana söylediklerimi geri alamam, ama o anın seni ne kadar kırdığını görmezden de gelmiyorum.</p>
+    <p class="body">Sen benim için dünyadaki en değerli insansın. Seni üzmüş olmak bana her şeyden ağır geliyor.</p>
+    <div class="row"><button class="btn" data-next="s4">Sana sözlerim var</button></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="s4">
+    <p class="eyebrow">Üç</p>
+    <h2>Üç sözüm var. Her birine dokun.</h2>
+    <p class="body">Söylemekle kalmayacağım — göstereceğim de.</p>
+
+    <button class="promise" data-p="p1"><span class="mark">1</span> Sesimi bir daha sana karşı yükseltmeyeceğim</button>
+    <p class="promise-text" id="p1">Sinirlendiğimde bir an duracağım, nefes alacağım ve sakinleşene kadar konuşmayacağım. Öfkem senin sorunun değil, benim sorumluluğum.</p>
+
+    <button class="promise" data-p="p2"><span class="mark">2</span> Suçlamak yerine soracağım</button>
+    <p class="promise-text" id="p2">Bir şeyi merak ettiğimde seni sorguya çekmeyeceğim. Sana güvendiğimi hem sözlerimle hem davranışlarımla göstereceğim.</p>
+
+    <button class="promise" data-p="p3"><span class="mark">3</span> Seni dinleyeceğim</button>
+    <p class="promise-text" id="p3">Bir şey seni üzdüğünde savunmaya geçmeden önce seni sonuna kadar dinleyeceğim. Duyguların benim için tartışma konusu değil.</p>
+
+    <div class="row"><button class="btn" data-next="s5">Son bir şey</button></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="s5">
+    <p class="eyebrow">Dört</p>
+    <h2>Karar senin.</h2>
+    <p class="body">Kızgın olmakta sonuna kadar haklısın. Sana ihtiyacın olan zamanı verebilirim — beklemek benim için hiç zor değil.</p>
+    <div class="sign">
+      <span>Seni çok seviyorum,</span>
+      <strong>Muhi</strong>
+    </div>
+    <div class="row">
+      <button class="btn" data-next="s6a">Seni affediyorum ❤︎</button>
+      <button class="btn ghost" data-next="s6b">Biraz zamana ihtiyacım var</button>
+    </div>
+    <p class="hint">İkisi de olur. Ben buradayım.</p>
+  </section>
+
+  <!-- 6a -->
+  <section class="step" id="s6a">
+    <p class="eyebrow">Teşekkür ederim</p>
+    <h2>Kalbimi geri verdin.</h2>
+    <p class="final">Bunu boşa harcamayacağım. Seni çok seviyorum, aşkım. ❤︎</p>
+    <div class="row"><button class="btn" id="hearts">Kalp gönder</button></div>
+  </section>
+
+  <!-- 6b -->
+  <section class="step" id="s6b">
+    <p class="eyebrow">Anlıyorum</p>
+    <h2>Zamanını al, aşkım.</h2>
+    <p class="final">Acele etme. Hiçbir yere gitmiyorum — hazır olduğunda buradayım. ❤︎</p>
+  </section>
+
+</main>
+
+<script>
+  // Schritte
+  document.querySelectorAll('[data-next]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+      document.getElementById(b.dataset.next).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
+  // Versprechen aufklappen
+  document.querySelectorAll('.promise').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.getElementById(b.dataset.p).classList.toggle('open');
+    });
+  });
+
+  // Herzen
+  const heartsBtn = document.getElementById('hearts');
+  if(heartsBtn){
+    heartsBtn.addEventListener('click',()=>{
+      for(let i=0;i<18;i++){
+        const h=document.createElement('span');
+        h.className='heart';
+        h.textContent='❤';
+        h.style.left=Math.random()*95+'vw';
+        h.style.bottom='-30px';
+        h.style.fontSize=(14+Math.random()*22)+'px';
+        h.style.animationDelay=(Math.random()*1.2)+'s';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4200);
+      }
+    });
+  }
+</script>
+</body>
+</html>
